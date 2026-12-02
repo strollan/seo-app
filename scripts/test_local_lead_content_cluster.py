@@ -317,7 +317,7 @@ class LocalLeadContentClusterTests(unittest.TestCase):
         body = self.client.get(OPPORTUNITIES_PATH).text
         hero_src = "/static/images/resources/website-seo-opportunities-lead-list-hero.png"
         inline_src = "/static/images/resources/website-seo-opportunities-lead-review.png"
-        self.assertEqual(body.count(hero_src), 1)
+        self.assertEqual(len(re.findall(r"<img\b[^>]*\bsrc=\"" + re.escape(hero_src) + "\"", body)), 1)  # one hero <img>; og:image/twitter:image/schema image also carry its absolute URL
         self.assertEqual(body.count(inline_src), 1)
         imgs_by_src = {}
         for tag in re.findall(r"<img\b[^>]*>", body):
@@ -480,7 +480,7 @@ class LocalLeadContentClusterTests(unittest.TestCase):
         body = self.client.get(CONTACTABILITY_PATH).text
         hero_src = "/static/images/resources/contactability-lead-check-hero.png"
         inline_src = "/static/images/resources/contactability-cross-check.png"
-        self.assertEqual(body.count(hero_src), 1)
+        self.assertEqual(len(re.findall(r"<img\b[^>]*\bsrc=\"" + re.escape(hero_src) + "\"", body)), 1)  # one hero <img>; og:image/twitter:image/schema image also carry its absolute URL
         self.assertEqual(body.count(inline_src), 1)
         imgs_by_src = {}
         for tag in re.findall(r"<img\b[^>]*>", body):
@@ -667,7 +667,7 @@ class LocalLeadContentClusterTests(unittest.TestCase):
             "/static/images/resources/"
             "compare-outranking-competitor-what-to-compare.png"
         )
-        self.assertEqual(body.count(hero_src), 1)
+        self.assertEqual(len(re.findall(r"<img\b[^>]*\bsrc=\"" + re.escape(hero_src) + "\"", body)), 1)  # one hero <img>; og:image/twitter:image/schema image also carry its absolute URL
         self.assertEqual(body.count(inline_src), 1)
         article_imgs = [
             tag

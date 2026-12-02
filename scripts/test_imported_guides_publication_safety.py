@@ -71,7 +71,7 @@ class ImportedGuidePublicationSafetyTests(unittest.TestCase):
             path for path in seo_meta.public_indexable_paths()
             if path not in {"/", "/lead-bot", "/compare", "/resources", "/privacy-policy"}
         }
-        self.assertEqual(len(guide_paths), 16)
+        self.assertEqual(len(guide_paths), 20)
         self.assertEqual(set(seo_meta.GUIDE_PUBLISHED_AT), guide_paths)
 
     def test_published_imported_guide_shows_date_matching_schema(self):

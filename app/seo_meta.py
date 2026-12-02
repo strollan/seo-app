@@ -22,6 +22,10 @@ SITE_BASE_URL = "https://leadmeleads.com"
 # These are site-owned editorial facts, rather than package-template values.
 # Keep the publisher logo in sync with the established structured metadata.
 SITE_AUTHOR = "LeadMeLeads"
+# Named human author for Article schema. None keeps the current Organization
+# author. Set ONLY with verified details after owner approval, e.g.
+# {"name": "...", "url": "https://www.leadmeleads.com/about", "jobTitle": "...", "sameAs": ["https://www.linkedin.com/in/..."]}
+AUTHOR_PERSON: dict | None = None
 PUBLISHER_LOGO_URL = f"{SITE_BASE_URL}/static/logo.png"
 
 # The only routes meant to be indexed. robots.txt, sitemap.xml, and the
@@ -503,6 +507,12 @@ GUIDE_PUBLISHED_AT = {
     "/website-clues-sales-call-questions": "2026-10-05T20:55:12+00:00",
     "/spot-weak-local-service-pages": "2026-10-14T19:18:46+00:00",
     "/identifying-website-maintenance-clues-during-prospecting": "2026-10-27T17:09:11+00:00",
+    # Imported guides: Slayer's verified production deployment time (workflows.deployment_at,
+    # the same deploy whose commit is recorded in Slayer's publication record).
+    "/local-search-results-before-you-pitch": "2026-11-03T17:01:12+00:00",
+    "/how-to-research-a-local-business-before-sales-outreach": "2026-11-10T17:01:23+00:00",
+    "/how-to-tell-whether-local-business-still-open-before-contact": "2026-11-17T21:22:22+00:00",
+    "/how-to-research-a-plumbing-companys-online-presence-before-outreach": "2026-11-24T17:03:43+00:00",
 }
 
 
@@ -521,6 +531,16 @@ def article_published(path: str) -> dict[str, str] | None:
         "iso": published.date().isoformat(),
         "display": f"{published:%B} {published.day}, {published.year}",
     }
+
+
+def _author(default_name: str) -> dict:
+    if AUTHOR_PERSON and AUTHOR_PERSON.get("name"):
+        person = {"@type": "Person", "name": AUTHOR_PERSON["name"]}
+        for key in ("url", "jobTitle", "sameAs", "image"):
+            if AUTHOR_PERSON.get(key):
+                person[key] = AUTHOR_PERSON[key]
+        return person
+    return {"@type": "Organization", "name": default_name}
 
 
 def render_article_jsonld(
@@ -542,7 +562,7 @@ def render_article_jsonld(
         "headline": page.title,
         "description": page.description,
         "mainEntityOfPage": canonical_url(page.canonical_path),
-        "author": {"@type": "Organization", "name": author},
+        "author": _author(author),
         "publisher": {
             "@type": "Organization",
             "name": SITE_NAME,
@@ -552,6 +572,10 @@ def render_article_jsonld(
             },
         },
     }
+    # Hand-built guides carry their hero image on the SeoPage (also used for
+    # og:image); use it so Article rich results have the required image.
+    if not image_url and page.image_path:
+        image_url = absolute_public_url(page.image_path)
     if image_url:
         data["image"] = image_url
     if modified_at:
