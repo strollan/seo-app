@@ -61,12 +61,22 @@ class SeoPage:
     description: str
     canonical_path: str
     og_type: str = "website"
+    # Site-relative path of the article's hero image (e.g. "/static/...").
+    # When set, og:image and twitter:image carry its absolute public URL.
+    image_path: str | None = None
 
 
 def canonical_url(canonical_path: str) -> str:
     path = canonical_path if canonical_path.startswith("/") else f"/{canonical_path}"
     if path != "/" and path.endswith("/"):
         path = path.rstrip("/")
+    return f"{SITE_BASE_URL}{path}"
+
+
+def absolute_public_url(path: str) -> str:
+    """Absolute https URL on the public site for a site-relative asset path."""
+    if not path.startswith("/") or path.startswith("//"):
+        raise ValueError(f"expected a site-relative path, got {path!r}")
     return f"{SITE_BASE_URL}{path}"
 
 
@@ -79,6 +89,13 @@ def render_seo_meta_html(page: SeoPage) -> str:
     canonical = html.escape(canonical_url(page.canonical_path))
     og_type = html.escape(page.og_type)
     site_name = html.escape(SITE_NAME)
+    image_tags = ""
+    if page.image_path:
+        image = html.escape(absolute_public_url(page.image_path))
+        image_tags = (
+            f'<meta property="og:image" content="{image}">\n'
+            f'<meta name="twitter:image" content="{image}">\n'
+        )
 
     return (
         f'<title>{title}</title>\n'
@@ -93,6 +110,7 @@ def render_seo_meta_html(page: SeoPage) -> str:
         f'<meta name="twitter:card" content="summary_large_image">\n'
         f'<meta name="twitter:title" content="{title}">\n'
         f'<meta name="twitter:description" content="{description}">\n'
+        f'{image_tags}'
     )
 
 
@@ -134,6 +152,7 @@ GOOD_LEAD_PAGE = SeoPage(
         "contacting, and why quality matters more than collecting more names."
     ),
     canonical_path="/what-makes-a-good-lead",
+    image_path="/static/images/resources/what-makes-a-good-lead-hero.webp",
 )
 
 FIND_LOCAL_LEADS_PAGE = SeoPage(
@@ -143,6 +162,7 @@ FIND_LOCAL_LEADS_PAGE = SeoPage(
         "details and website signals, and organize prospects before outreach."
     ),
     canonical_path="/how-to-find-local-leads",
+    image_path="/static/images/resources/how-to-find-local-leads-hero.webp",
 )
 
 VERIFY_LOCAL_BUSINESS_LEADS_PAGE = SeoPage(
@@ -153,6 +173,7 @@ VERIFY_LOCAL_BUSINESS_LEADS_PAGE = SeoPage(
         "opportunities."
     ),
     canonical_path="/how-to-verify-local-business-leads-before-outreach",
+    image_path="/static/images/resources/verify-local-business-leads-before-outreach-hero.webp",
 )
 
 LOCAL_LEAD_GENERATION_PAGE = SeoPage(
@@ -162,6 +183,7 @@ LOCAL_LEAD_GENERATION_PAGE = SeoPage(
         "directories to search-based prospect research for outbound outreach."
     ),
     canonical_path="/local-lead-generation",
+    image_path="/static/images/resources/local-lead-generation-without-giant-list-hero.webp",
 )
 
 LEAD_LIST_VS_FINDER_PAGE = SeoPage(
@@ -171,6 +193,7 @@ LEAD_LIST_VS_FINDER_PAGE = SeoPage(
         "targeting, contact data, research time, and prospect relevance."
     ),
     canonical_path="/lead-list-vs-lead-finder",
+    image_path="/static/images/resources/lead-lists-vs-lead-finders-hero.webp",
 )
 
 FIND_WEBSITE_SEO_OPPORTUNITIES_IN_LEAD_LIST_PAGE = SeoPage(
@@ -183,6 +206,7 @@ FIND_WEBSITE_SEO_OPPORTUNITIES_IN_LEAD_LIST_PAGE = SeoPage(
         "website and SEO gaps worth prioritizing before outreach."
     ),
     canonical_path="/how-to-find-website-seo-opportunities-in-a-lead-list",
+    image_path="/static/images/resources/website-seo-opportunities-lead-list-hero.png",
 )
 
 CHECK_CONTACTABILITY_LOCAL_BUSINESS_LEADS_PAGE = SeoPage(
@@ -195,6 +219,7 @@ CHECK_CONTACTABILITY_LOCAL_BUSINESS_LEADS_PAGE = SeoPage(
         "observable contact signals."
     ),
     canonical_path="/check-contactability-local-business-leads",
+    image_path="/static/images/resources/contactability-lead-check-hero.png",
 )
 
 COMPARE_PROSPECT_WEBSITE_TO_OUTRANKING_COMPETITOR_PAGE = SeoPage(
@@ -208,6 +233,7 @@ COMPARE_PROSPECT_WEBSITE_TO_OUTRANKING_COMPETITOR_PAGE = SeoPage(
         "gap without overclaiming."
     ),
     canonical_path="/compare-prospect-website-to-outranking-competitor",
+    image_path="/static/images/resources/compare-outranking-competitor-hero.png",
 )
 
 RESOURCES_PAGE = SeoPage(

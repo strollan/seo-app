@@ -17736,6 +17736,7 @@ async def imported_guide_page(slug: str, request: Request):
         description=guide["meta_description"],
         canonical_path=f"/{slug}",
         og_type="article",
+        image_path=guide["hero_image"]["url"],
     )
     return templates.TemplateResponse(
         request,
