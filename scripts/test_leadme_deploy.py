@@ -851,5 +851,20 @@ class CodeOnlyRollbackTests(unittest.TestCase):
         self.assert_protected_unchanged()
 
 
+class FetchTimeoutTests(unittest.TestCase):
+    def test_default_fetch_budget_is_120_seconds(self):
+        with mock.patch.object(ld, "run_local", return_value=FakeResult()) as run:
+            self.assertTrue(ld.fetch_origin()[0])
+            run.assert_called_once_with(["git", "fetch", "origin", ld.PRIMARY_BRANCH],
+                                        cwd=ld.REPO_PATH, timeout=120)
+
+    def test_timeout_still_fails_closed_and_other_budgets_unchanged(self):
+        with mock.patch.object(ld, "run_local", return_value=FakeResult(124, "", "TIMEOUT")) as run:
+            self.assertEqual(ld.fetch_origin(timeout=5), (False, "TIMEOUT"))
+            self.assertEqual(run.call_args.kwargs["timeout"], 5)
+        self.assertEqual(ld.GIT_TIMEOUT, 30)
+        self.assertEqual(ld.SSH_COMMAND_TIMEOUT, 30)
+
+
 if __name__ == "__main__":
     unittest.main()

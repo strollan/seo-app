@@ -91,6 +91,7 @@ KNOWN_UNTRACKED_PREFIXES = (
 SSH_CONNECT_TIMEOUT = 10
 SSH_COMMAND_TIMEOUT = 30
 GIT_TIMEOUT = 30
+GIT_FETCH_TIMEOUT = 120
 CURL_TIMEOUT = 15
 COMPILE_TIMEOUT = 60
 RESTART_WAIT_SECONDS = 3
@@ -758,7 +759,7 @@ def classify_untracked(repo=None):
     return known, unexpected
 
 
-def fetch_origin(repo=None, branch=PRIMARY_BRANCH, timeout=30):
+def fetch_origin(repo=None, branch=PRIMARY_BRANCH, timeout=GIT_FETCH_TIMEOUT):
     repo = _repo_path(repo)
     res = run_local(["git", "fetch", "origin", branch], cwd=repo, timeout=timeout)
     return res.ok, res.stderr.strip()
