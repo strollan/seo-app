@@ -79,6 +79,60 @@
         "Note any prompts Google is displaying about hours, such as a note that hours might differ or an invitation to suggest new hours.",
         "Compare the listed hours to the hours on the website. Note differences.",
         "Note if the profile is marked temporarily closed or permanently closed."
+      ],
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Record the listed hours for each day."
+              }
+            ],
+            [
+              {
+                "text": "Note whether special hours or holiday hours are shown."
+              }
+            ],
+            [
+              {
+                "text": "Note any prompts Google is displaying about hours, such as a note that hours might differ or an invitation to suggest new hours."
+              }
+            ],
+            [
+              {
+                "text": "Compare the listed hours to the hours on the website. Note differences."
+              }
+            ],
+            [
+              {
+                "text": "Note if the profile is marked temporarily closed or permanently closed."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Conflicting or stale hours call for a separate check of "
+            },
+            {
+              "text": "whether the business is still operating",
+              "href": "/how-to-tell-whether-local-business-still-open-before-contact"
+            },
+            {
+              "text": ". Treat the businesses found through "
+            },
+            {
+              "text": "Lead Finder",
+              "href": "/lead-bot"
+            },
+            {
+              "text": " as research candidates until those details are verified."
+            }
+          ]
+        }
       ]
     },
     {
@@ -207,5 +261,6 @@
     "topic": "verification",
     "summary": "A practical checklist for what to observe and record on a Google Business Profile before outreach, keeping observation clearly separate from inference."
   },
-  "modified_at": "2026-10-05T20:33:49.653345+00:00"
+  "modified_at": "2026-10-05T20:33:49.653345+00:00",
+  "body_format": 2
 }

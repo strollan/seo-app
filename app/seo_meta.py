@@ -84,12 +84,27 @@ def absolute_public_url(path: str) -> str:
     return f"{SITE_BASE_URL}{path}"
 
 
+# Owner-approved HTML metadata only. Social cards and schema keep their native values.
+# A later editorial change to the native field takes precedence over this release.
+APPROVED_HTML_METADATA = {'/check-contactability-local-business-leads': {'title': {'before': 'How to Check for Contactability in Local Business Leads | LeadMeLeads', 'after': 'Check Local Business Lead Contactability | LeadMeLeads'}}, '/compare-prospect-website-to-outranking-competitor': {'title': {'before': "Comparing a Prospect's Website to the Competitor That Outranks It | LeadMeLeads", 'after': 'Compare a Prospect’s Site With Outranking Competitors'}}, '/how-to-find-website-seo-opportunities-in-a-lead-list': {'title': {'before': 'How to Find Website and SEO Opportunities in a Local Lead List | LeadMeLeads', 'after': 'Find Website SEO Opportunities in a Lead List | LeadMeLeads'}}, '/how-to-research-a-plumbing-companys-online-presence-before-outreach': {'title': {'before': "How to Research a Plumbing Company's Online Presence Before Outreach", 'after': 'Research a Plumbing Company’s Online Presence Before Outreach'}}}
+
+
+def approved_html_metadata(page: SeoPage, field: str) -> str:
+    current = getattr(page, field)
+    edit = APPROVED_HTML_METADATA.get(page.canonical_path, {}).get(field)
+    if edit and current in (edit["before"], edit["after"]):
+        return edit["after"]
+    return current
+
+
 def render_seo_meta_html(page: SeoPage) -> str:
     """Render the <title> + description/canonical/robots/OG/Twitter block
     for a public, indexable page. Returns one HTML string meant to be
     inserted directly into that page's <head>."""
     title = html.escape(page.title)
     description = html.escape(page.description)
+    search_title = html.escape(approved_html_metadata(page, "title"))
+    search_description = html.escape(approved_html_metadata(page, "description"))
     canonical = html.escape(canonical_url(page.canonical_path))
     og_type = html.escape(page.og_type)
     site_name = html.escape(SITE_NAME)
@@ -102,8 +117,8 @@ def render_seo_meta_html(page: SeoPage) -> str:
         )
 
     return (
-        f'<title>{title}</title>\n'
-        f'<meta name="description" content="{description}">\n'
+        f'<title>{search_title}</title>\n'
+        f'<meta name="description" content="{search_description}">\n'
         f'<link rel="canonical" href="{canonical}">\n'
         f'<meta name="robots" content="index, follow">\n'
         f'<meta property="og:title" content="{title}">\n'
@@ -666,6 +681,14 @@ def public_indexable_paths() -> tuple[str, ...]:
     """Static public pages plus validated locally imported guide records."""
     from app import imported_guides
     return (*PUBLIC_INDEXABLE_PATHS, *imported_guides.public_paths())
+
+
+def public_permanent_redirect_path(path: str) -> str | None:
+    """Only the single trailing-slash alias of a known public page."""
+    if not path.endswith("/") or path == "/":
+        return None
+    target = path[:-1]
+    return target if target in public_indexable_paths() else None
 
 
 def render_robots_txt() -> str:

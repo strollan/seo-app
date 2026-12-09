@@ -93,5 +93,56 @@ class ArticleSocialImageTests(unittest.TestCase):
                     seo_meta.absolute_public_url(bad)
 
 
+class ProductionSeoReconciliationTests(unittest.TestCase):
+    def test_search_titles_preserve_social_titles_and_images(self):
+        from dataclasses import replace
+        for path, fields in seo_meta.APPROVED_HTML_METADATA.items():
+            with self.subTest(path=path):
+                edit = fields["title"]
+                page = seo_meta.SeoPage(title=edit["before"], description="Native description",
+                                        canonical_path=path, og_type="article",
+                                        image_path="/static/hero.png")
+                output = seo_meta.render_seo_meta_html(page)
+                self.assertIn("<title>" + html.escape(edit["after"]) + "</title>", output)
+                self.assertIn('property="og:title" content="' + html.escape(edit["before"]) + '"', output)
+                self.assertIn('name="twitter:title" content="' + html.escape(edit["before"]) + '"', output)
+                self.assertIn('property="og:image" content="https://leadmeleads.com/static/hero.png"', output)
+                self.assertIn('name="twitter:image" content="https://leadmeleads.com/static/hero.png"', output)
+                self.assertIn("<title>Later editorial title</title>",
+                              seo_meta.render_seo_meta_html(replace(page, title="Later editorial title")))
+
+    def test_public_redirect_preserves_query(self):
+        client = TestClient(appmain.app)
+        for path in ["/resources", "/check-contactability-local-business-leads"]:
+            with self.subTest(path=path):
+                response = client.get(path + "/?source=acceptance%20test", follow_redirects=False)
+                self.assertEqual(response.status_code, 308)
+                self.assertEqual(response.headers["location"], path + "?source=acceptance%20test")
+        for path in ["/", "/unknown-path/", "/resources//"]:
+            self.assertIsNone(seo_meta.public_permanent_redirect_path(path))
+
+    def test_preserved_editorial_links_resolve(self):
+        client = TestClient(appmain.app)
+        expected = {
+            "/check-google-business-profile-before-outreach": ["/how-to-tell-whether-local-business-still-open-before-contact", "/lead-bot"],
+            "/how-to-research-a-local-business-before-sales-outreach": ["/how-to-research-a-plumbing-companys-online-presence-before-outreach", "/compare"],
+            "/website-clues-sales-call-questions": ["/website-seo-gaps-personalized-outreach", "/compare"],
+            "/how-to-find-local-leads": ["/how-to-verify-local-business-leads-before-outreach", "/local-search-results-before-you-pitch"],
+            "/what-makes-a-good-lead": ["/how-to-find-website-seo-opportunities-in-a-lead-list"],
+            "/how-to-find-website-seo-opportunities-in-a-lead-list": ["/identifying-website-maintenance-clues-during-prospecting", "/compare", "/spot-weak-local-service-pages"],
+            "/how-to-verify-local-business-leads-before-outreach": ["/how-to-research-a-local-business-before-sales-outreach"],
+        }
+        for source, targets in expected.items():
+            page = client.get(source)
+            self.assertEqual(page.status_code, 200, source)
+            for target in targets:
+                with self.subTest(source=source, target=target):
+                    self.assertIn('href="' + target + '"', page.text)
+                    self.assertIn(target, seo_meta.public_indexable_paths())
+                    response = client.get(target, follow_redirects=False)
+                    self.assertEqual(response.status_code, 200)
+                    self.assertNotIn("noindex", response.headers.get("x-robots-tag", "").lower())
+
+
 if __name__ == "__main__":
     unittest.main()

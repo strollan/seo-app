@@ -132,6 +132,28 @@
               "text": " covers that investigation. If you cannot resolve it, leave the claim out and record the uncertainty."
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "For a trade-specific example, follow the guide to "
+            },
+            {
+              "text": "researching a plumbing company’s online presence",
+              "href": "/how-to-research-a-plumbing-companys-online-presence-before-outreach"
+            },
+            {
+              "text": ". When comparing two public website pages, the "
+            },
+            {
+              "text": "Website Comparison Tool",
+              "href": "/compare"
+            },
+            {
+              "text": " can help document visible differences; it does not establish buying intent."
+            }
+          ]
         }
       ]
     },

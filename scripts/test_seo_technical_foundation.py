@@ -189,7 +189,12 @@ class PublicPageMetadataTests(unittest.TestCase):
                 body = self.client.get(path).text
                 match = TITLE_RE.search(body)
                 self.assertIsNotNone(match, f"no <title> found for {path}")
-                self.assertEqual(match.group(1), html.escape(expected["title"]))
+                search_titles = {
+                    "/how-to-find-website-seo-opportunities-in-a-lead-list": "Find Website SEO Opportunities in a Lead List | LeadMeLeads",
+                    "/check-contactability-local-business-leads": "Check Local Business Lead Contactability | LeadMeLeads",
+                    "/compare-prospect-website-to-outranking-competitor": "Compare a Prospect’s Site With Outranking Competitors",
+                }
+                self.assertEqual(match.group(1), html.escape(search_titles.get(path, expected["title"])))
 
     def test_titles_are_pairwise_unique(self):
         titles = [

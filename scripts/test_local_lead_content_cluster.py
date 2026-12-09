@@ -121,7 +121,7 @@ class LocalLeadContentClusterTests(unittest.TestCase):
             self.assertEqual(schema, visible)
 
     def test_internal_links_resolve_and_each_page_has_one_cta(self):
-        allowed = set(seo_meta.PUBLIC_INDEXABLE_PATHS)
+        allowed = set(seo_meta.public_indexable_paths())
         for path, body in self.bodies.items():
             links = re.findall(r'href="(/[^"#?]*)"', body)
             for target in links:
@@ -232,7 +232,7 @@ class LocalLeadContentClusterTests(unittest.TestCase):
             self.assertIn(f'href="{route}">{anchor}</a>', body)
 
     def test_verify_leads_links_resolve_to_indexable_paths(self):
-        allowed = set(seo_meta.PUBLIC_INDEXABLE_PATHS)
+        allowed = set(seo_meta.public_indexable_paths())
         body = self.client.get(VERIFY_LEADS_PATH).text
         links = re.findall(r'href="(/[^"#?]*)"', body)
         for target in links:
@@ -278,11 +278,11 @@ class LocalLeadContentClusterTests(unittest.TestCase):
         canonical = re.search(r'<link rel="canonical" href="([^"]+)"', body).group(1)
         self.assertEqual(
             title,
-            seo_meta.FIND_WEBSITE_SEO_OPPORTUNITIES_IN_LEAD_LIST_PAGE.title,
+            seo_meta.approved_html_metadata(seo_meta.FIND_WEBSITE_SEO_OPPORTUNITIES_IN_LEAD_LIST_PAGE, "title"),
         )
         self.assertEqual(
             title,
-            "How to Find Website and SEO Opportunities in a Local Lead List | LeadMeLeads",
+            "Find Website SEO Opportunities in a Lead List | LeadMeLeads",
         )
         self.assertEqual(
             description,
@@ -358,7 +358,7 @@ class LocalLeadContentClusterTests(unittest.TestCase):
         self.assertNotIn('"FAQPage"', response.text)
 
     def test_opportunities_links_resolve_to_indexable_paths(self):
-        allowed = set(seo_meta.PUBLIC_INDEXABLE_PATHS)
+        allowed = set(seo_meta.public_indexable_paths())
         body = self.client.get(OPPORTUNITIES_PATH).text
         links = re.findall(r'href="(/[^"#?]*)"', body)
         for target in links:
@@ -440,11 +440,11 @@ class LocalLeadContentClusterTests(unittest.TestCase):
         canonical = re.search(r'<link rel="canonical" href="([^"]+)"', body).group(1)
         self.assertEqual(
             title,
-            seo_meta.CHECK_CONTACTABILITY_LOCAL_BUSINESS_LEADS_PAGE.title,
+            seo_meta.approved_html_metadata(seo_meta.CHECK_CONTACTABILITY_LOCAL_BUSINESS_LEADS_PAGE, "title"),
         )
         self.assertEqual(
             title,
-            "How to Check for Contactability in Local Business Leads | LeadMeLeads",
+            "Check Local Business Lead Contactability | LeadMeLeads",
         )
         self.assertEqual(
             description,
@@ -535,7 +535,7 @@ class LocalLeadContentClusterTests(unittest.TestCase):
         self.assertNotIn('"FAQPage"', response.text)
 
     def test_contactability_links_resolve_to_indexable_paths(self):
-        allowed = set(seo_meta.PUBLIC_INDEXABLE_PATHS)
+        allowed = set(seo_meta.public_indexable_paths())
         body = self.client.get(CONTACTABILITY_PATH).text
         links = re.findall(r'href="(/[^"#?]*)"', body)
         for target in links:
@@ -623,12 +623,11 @@ class LocalLeadContentClusterTests(unittest.TestCase):
         canonical = re.search(r'<link rel="canonical" href="([^"]+)"', body).group(1)
         self.assertEqual(
             title,
-            seo_meta.COMPARE_PROSPECT_WEBSITE_TO_OUTRANKING_COMPETITOR_PAGE.title,
+            seo_meta.approved_html_metadata(seo_meta.COMPARE_PROSPECT_WEBSITE_TO_OUTRANKING_COMPETITOR_PAGE, "title"),
         )
         self.assertEqual(
             title,
-            "Comparing a Prospect's Website to the Competitor That Outranks "
-            "It | LeadMeLeads",
+            "Compare a Prospect’s Site With Outranking Competitors",
         )
         self.assertEqual(
             description,
@@ -726,7 +725,7 @@ class LocalLeadContentClusterTests(unittest.TestCase):
         self.assertNotIn('"FAQPage"', response.text)
 
     def test_compare_outranking_links_resolve_to_indexable_paths(self):
-        allowed = set(seo_meta.PUBLIC_INDEXABLE_PATHS)
+        allowed = set(seo_meta.public_indexable_paths())
         body = self.client.get(COMPARE_OUTRANKING_PATH).text
         links = re.findall(r'href="(/[^"#?]*)"', body)
         for target in links:

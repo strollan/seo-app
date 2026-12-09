@@ -72,6 +72,12 @@ if os.path.isdir(static_dir):
 # be individually annotated.
 @app.middleware("http")
 async def leadbot_seo_noindex_header_middleware(request: Request, call_next):
+    if request.method in ("GET", "HEAD"):
+        target = seo_meta.public_permanent_redirect_path(request.url.path)
+        if target is not None:
+            query = request.scope.get("query_string", b"").decode("latin-1")
+            location = target + ("?" + query if query else "")
+            return RedirectResponse(url=location, status_code=308)
     response = await call_next(request)
     if seo_meta.should_apply_noindex_header(request.url.path or ""):
         response.headers["X-Robots-Tag"] = "noindex, nofollow"

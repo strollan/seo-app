@@ -84,7 +84,71 @@
         "Stronger (uses the clue but stays open): \"I saw your case studies emphasize cost reduction, is that the main lens your team is looking through, or is there something else driving this?\"",
         "The second version does the same preparation work but leaves room for the prospect to tell you you're wrong, which is often more valuable than being right; a correction reveals what actually matters to them."
       ],
-      "bullets": []
+      "bullets": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "The most common mistake in this process is treating a website clue as a confirmed fact instead of a hypothesis to test. A homepage that says \"trusted by enterprise teams\" doesn't mean every prospect from that company works with enterprise clients directly, and a case study about reducing costs doesn't mean cost is this specific buyer's priority."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Frame your prepared questions so they invite correction, not agreement."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Weak (assumes the clue is true): \"Since you're focused on reducing costs, I assume budget is the main driver here.\""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Stronger (uses the clue but stays open): \"I saw your case studies emphasize cost reduction, is that the main lens your team is looking through, or is there something else driving this?\""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "The second version does the same preparation work but leaves room for the prospect to tell you you're wrong, which is often more valuable than being right; a correction reveals what actually matters to them."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "When a verified website detail is relevant to your offer, learn how to "
+            },
+            {
+              "text": "use website SEO gaps in personalized outreach",
+              "href": "/website-seo-gaps-personalized-outreach"
+            },
+            {
+              "text": ". The "
+            },
+            {
+              "text": "Website Comparison Tool",
+              "href": "/compare"
+            },
+            {
+              "text": " can help document a page-level difference, while your message should leave room for the business to explain its priorities."
+            }
+          ]
+        }
+      ]
     },
     {
       "heading": "Building a Simple Pre-Call Research Routine",
@@ -133,5 +197,6 @@
     "topic": "verification",
     "summary": "A practical guide to mining a prospect's website for details that turn generic sales calls into specific, relevant conversations."
   },
-  "modified_at": "2026-10-05T20:34:29.720056+00:00"
+  "modified_at": "2026-10-05T20:34:29.720056+00:00",
+  "body_format": 2
 }
