@@ -66,13 +66,18 @@ class ImportedGuidePublicationSafetyTests(unittest.TestCase):
         self.assertNotIn("datePublished", schema)
         self.assertNotIn('<p class="article-published">', html)
 
-    def test_every_public_guide_has_a_verified_publication_date(self):
+    def test_verified_publication_dates_exclude_pending_a011(self):
         guide_paths = {
             path for path in seo_meta.public_indexable_paths()
             if path not in {"/", "/lead-bot", "/compare", "/resources", "/privacy-policy"}
         }
-        self.assertEqual(len(guide_paths), 20)
-        self.assertEqual(set(seo_meta.GUIDE_PUBLISHED_AT), guide_paths)
+        # A011 is imported in the release checkout but has not been verified live.
+        # Do not invent datePublished for a staged guide. All other dates must match.
+        pending = "/local-business-no-website-red-flag-or-best-prospect"
+        self.assertEqual(len(guide_paths), 21)
+        self.assertIn(pending, guide_paths)
+        self.assertEqual(set(seo_meta.GUIDE_PUBLISHED_AT), guide_paths - {pending})
+        self.assertNotIn(pending, seo_meta.GUIDE_PUBLISHED_AT)
 
     def test_published_imported_guide_shows_date_matching_schema(self):
         from fastapi.testclient import TestClient
