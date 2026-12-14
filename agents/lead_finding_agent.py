@@ -598,6 +598,7 @@ def find_leads(
         scored["best_phone"] = contact.get("best_phone", "") or places_phone
         scored["phones"] = contact.get("phones", []) or ([places_phone] if places_phone else [])
         scored["emails"] = contact.get("emails", [])
+        scored["document_email_evidence"] = contact.get("document_email_evidence", [])
         scored["contact_page_url"] = contact.get("contact_page_url", "")
         scored["contact_confidence"] = contact.get("confidence", 0)
 

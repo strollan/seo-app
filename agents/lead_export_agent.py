@@ -56,12 +56,18 @@ EXPORT_FIELDS = [
     "final_lead_score",
     "contact_confidence",
     "contact_flags",
+    "document_email_evidence",
     "base_keyword",
     "search_location",
     "scan_date",
     "query_used",
     "source",
     "lead_source_label",
+    "source_kind",
+    "link_metric_provider",
+    "openpage_score",
+    "link_metric_status",
+    "link_metric_date",
 ]
 
 
@@ -158,12 +164,18 @@ def export_leads_to_csv(result, industry="", market="", only_outreach_ready=True
                 "final_lead_score": lead.get("final_lead_score", ""),
                 "contact_confidence": calculate_contact_confidence(lead),
                 "contact_flags": ", ".join(lead.get("contact_flags", []) or []),
+                "document_email_evidence": __import__("json").dumps(lead.get("document_email_evidence") or [], ensure_ascii=True),
                 "base_keyword": lead.get("base_keyword") or keyword or result.get("base_keyword") or "",
                 "search_location": lead.get("search_location") or market or result.get("market") or lead.get("market") or "",
                 "scan_date": lead.get("scan_date") or result.get("scan_date") or "",
                 "query_used": lead.get("query_used") or "",
                 "source": lead.get("source") or "",
                 "lead_source_label": lead.get("lead_source_label") or "",
+                "source_kind": lead.get("source_kind") or "",
+                "link_metric_provider": lead.get("link_metric_provider") or "",
+                "openpage_score": lead.get("openpage_score") if lead.get("openpage_score") is not None else "",
+                "link_metric_status": lead.get("link_metric_status") or "",
+                "link_metric_date": lead.get("link_metric_date") or "",
                 **{
                     field: ("true" if lead.get(field) is True else "false" if lead.get(field) is False else str(lead.get(field) if lead.get(field) is not None else ""))
                     for field in extra_fields

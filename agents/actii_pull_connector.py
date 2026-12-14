@@ -160,6 +160,8 @@ class PullConnector:
                     return {"outcome": "uncertain"}
                 if response.status_code == 200 and body.get("ok") is True:
                     contact = body.get("contact_id")
+                    if report and body.get("status") in {"queued", "already_queued"} and "contact_id" in body and contact is None:
+                        return {"outcome": "research_saved"}
                     if (body.get("status") in ({"attached", "already_attached"} if report else {"created", "existing"})
                             and type(contact) is int and contact > 0
                             and body.get("open_url") == f"{LOCAL_ORIGIN}/crm/contacts/{contact}"):
@@ -270,6 +272,7 @@ class PullConnector:
             self._ack(path, record)
             return {"created": "Added.", "existing": "Already present.", "review": "Needs review.",
                     "attached": "Report attached.", "already_attached": "Already added.", "no_contact": "No matching contact.",
+                    "research_saved": "Comparison research saved for the pending prospect.",
                     "ambiguous": "Needs review: more than one matching contact.",
                     "uncertain": "Needs review; import outcome is uncertain.", "not_sent": "Not submitted; retry queued.",
                     "failed": "Failed; review configuration."}[receipt["outcome"]]

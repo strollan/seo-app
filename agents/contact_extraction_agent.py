@@ -4,6 +4,8 @@ from urllib.parse import urljoin, urlparse
 from bs4 import BeautifulSoup
 
 from agents.crawl_agent import crawl_get
+from agents.document_email_agent import discover_document_emails
+import os
 from agents.lead_contact_quality_agent import (
     EVIDENCE_NONE,
     EVIDENCE_STRONG,
@@ -224,6 +226,7 @@ def extract_contact_from_url(url, market=""):
         "contact_page_url": "",
         "emails": [],
         "trusted_emails": [],
+        "document_email_evidence": [],
         "phones": [],
         "best_phone": "",
         "confidence": 0,
@@ -248,6 +251,7 @@ def extract_contact_from_url(url, market=""):
     emails = extract_emails(html + " " + homepage_text)
     phones = extract_tel_link_phones(html) + extract_phones(homepage_text)
 
+    document_pages = [(getattr(page, "url", url) or url, html)]
     contact_url = find_contact_page_url(url, html)
     result["contact_page_url"] = contact_url
 
@@ -256,6 +260,7 @@ def extract_contact_from_url(url, market=""):
         contact_html = contact_page.text or ""
         contact_text = BeautifulSoup(contact_html, "html.parser").get_text(" ", strip=True)
 
+        document_pages.append((getattr(contact_page, "url", contact_url) or contact_url, contact_html))
         emails += extract_emails(contact_html + " " + contact_text)
         phones += extract_tel_link_phones(contact_html) + extract_phones(contact_text)
 
@@ -307,5 +312,13 @@ def extract_contact_from_url(url, market=""):
             result["flags"].append(flag)
 
     result["confidence"] = max(0, min(100, confidence))
+
+    # Opt-in only during rollout; do not put document-only inboxes in the
+    # ordinary emails field, which downstream scoring may treat as ready.
+    if os.getenv("LEAD_DOCUMENT_EMAIL_RESEARCH", "0") == "1" and not result["trusted_emails"]:
+        result["document_email_evidence"] = discover_document_emails(url, document_pages)
+        if result["document_email_evidence"]:
+            result["flags"].append("document_email_manual_review")
+
 
     return result

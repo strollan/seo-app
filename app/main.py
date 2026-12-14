@@ -1513,7 +1513,7 @@ def save_report_history_item(item: dict):
     _write_history_atomic(history)
 
 
-def save_report_snapshot(html: str, site: dict, competitor: dict, gap: dict, volume_data: list, owner_id=None, recommendations=None):
+def save_report_snapshot(html: str, site: dict, competitor: dict, gap: dict, volume_data: list, owner_id=None, recommendations=None, query_used="", search_location=""):
     now = datetime.now()
     timestamp_base = now.strftime("%Y-%m-%d_%H-%M-%S-%f")
     site_slug = slugify_report_part(site.get("clean_domain", "site"))
@@ -1592,6 +1592,8 @@ def save_report_snapshot(html: str, site: dict, competitor: dict, gap: dict, vol
         "saved_report": f"/reports/saved/{filename}",
         "saved_path": file_path,
         "owner_id": owner_id,
+        "query_used": " ".join(str(query_used or "").split())[:300],
+        "search_location": " ".join(str(search_location or "").split())[:300],
         # Additive: the report's own quick-win recommendations (for CRM attachment).
         "recommendations": [str(item).strip()[:400] for item in (recommendations or []) if str(item).strip()][:5],
     }
@@ -2982,6 +2984,8 @@ async def analyze(
     url_1: str = Form(...),
     url_2: str = Form(...),
     submission_id: str = Form(""),
+    query_used: str = Form(""),
+    search_location: str = Form(""),
 ):
     import html as _html
 
@@ -3197,7 +3201,7 @@ async def analyze(
         html = final_polish_report_html(html)
         owner_user = auth_current_user(request)
         owner_id = owner_user["id"] if owner_user else None
-        saved = save_report_snapshot(html, site, competitor, gap, volume_data, owner_id=owner_id, recommendations=site_quick_wins)
+        saved = save_report_snapshot(html, site, competitor, gap, volume_data, owner_id=owner_id, recommendations=site_quick_wins, query_used=query_used if isinstance(query_used,str) else "", search_location=search_location if isinstance(search_location,str) else "")
         if submission_key:
             _record_analyze_submission(submission_key, saved.get("saved_report"), owner_id)
     except Exception as e:

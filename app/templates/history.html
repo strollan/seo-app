@@ -423,6 +423,7 @@
                 </div>
             {% endif %}
 
+            {% if item.query_used or item.search_location %}<p>Research context: {{ item.query_used or 'Phrase not recorded' }} / {{ item.search_location or 'Geo not recorded' }} (not ranking evidence)</p>{% endif %}
             <div class="actions history-actions">
                 <a href="{{ item.saved_report }}" class="btn" target="_blank" rel="noopener">View Saved Report</a>
 

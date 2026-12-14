@@ -20,11 +20,11 @@ MAX_JOBS = 1000
 MAX_ATTEMPTS = 10
 LEASE_SECONDS = 120
 JOB_SECONDS = 7 * 86400
-TERMINAL = {"added", "already_present", "needs_review", "failed", "attached", "already_attached", "no_match"}
+TERMINAL = {"added", "already_present", "needs_review", "failed", "attached", "already_attached", "no_match", "research_saved"}
 LEAD_IMPORT, COMPARE_REPORT = "lead_import", "compare_report"
 # Receipt outcomes each job kind may report. Compare reports never create contacts.
 OUTCOMES = {LEAD_IMPORT: {"created", "existing", "review", "failed", "not_sent", "uncertain"},
-            COMPARE_REPORT: {"attached", "already_attached", "no_contact", "ambiguous", "failed", "not_sent", "uncertain"}}
+            COMPARE_REPORT: {"attached", "already_attached", "no_contact", "ambiguous", "failed", "not_sent", "uncertain", "research_saved"}}
 REPORT_REF = re.compile(r"[A-Za-z0-9_.-]{1,200}\.html")
 REPORT_TIMESTAMP = re.compile(r"[A-Za-z0-9_.-]{1,120}")
 ID = re.compile(r"[a-f0-9]{32}")
@@ -35,7 +35,8 @@ MESSAGES = {
     "needs_review": "Needs review on the ACT II workstation. Do not resubmit.",
     "failed": "Import failed. Review the connection before trying again.",
     "attached": "Report attached to the ACT II contact.", "already_attached": "Already added.",
-    "no_match": "No matching contact in ACT II for this website.",
+    "no_match": "No matching contact or eligible prospect in ACT II for this website.",
+    "research_saved": "Comparison saved for the pending ACT II prospect. No contact created.",
 }
 
 
@@ -216,6 +217,7 @@ def report_payload(entry):
                                  if isinstance(item, dict) and isinstance(item.get("keyword"), str)],
         "recommendations": [str(item)[:400] for item in (entry.get("recommendations") or [])[:8] if isinstance(item, str)],
         "report_url": text("saved_report", 300), "report_date": text("date", 80).split(" · ")[0],
+        **{key: text(key, 300) for key in ("query_used", "search_location") if text(key, 300)},
     }
 
 
@@ -484,6 +486,8 @@ class ImportQueue:
                 job.update(state="added" if outcome == "created" else "already_present", contact_id=contact_id)
             elif outcome in {"attached", "already_attached"}:
                 job.update(state=outcome, contact_id=contact_id)
+            elif outcome == "research_saved":
+                job["state"] = "research_saved"
             elif outcome == "no_contact":
                 job["state"] = "no_match"
             elif outcome == "ambiguous":

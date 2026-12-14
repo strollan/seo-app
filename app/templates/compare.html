@@ -734,6 +734,11 @@ body {
             </div>
 
             <div class="extra-fields">
+                <label for="query_used">Target search phrase (optional)</label>
+                <input id="query_used" name="query_used" maxlength="300" value="{{ request.query_params.get('query_used', '') }}">
+                <label for="search_location">Geographic market (optional)</label>
+                <input id="search_location" name="search_location" maxlength="300" value="{{ request.query_params.get('search_location', '') }}">
+                <p>Research context only; not proof of search rankings.</p>
             </div>
             <div class="analyze-button-row">
                 <button type="submit" id="runBtn">Analyze Pages</button>

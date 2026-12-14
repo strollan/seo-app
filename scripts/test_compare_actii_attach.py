@@ -152,7 +152,8 @@ class OutcomeTests(AttachFixture):
     def test_each_outcome_maps_to_its_message(self):
         cases = [("attached", {"contact_id": 7}, "attached", "Report attached to the ACT II contact."),
                  ("already_attached", {"contact_id": 7}, "already_attached", "Already added."),
-                 ("no_contact", {}, "no_match", "No matching contact in ACT II for this website."),
+                 ("no_contact", {}, "no_match", "No matching contact or eligible prospect in ACT II for this website."),
+                 ("research_saved", {}, "research_saved", "Comparison saved for the pending ACT II prospect. No contact created."),
                  ("ambiguous", {}, "needs_review", "Needs review on the ACT II workstation. Do not resubmit.")]
         for outcome, extra, state, message in cases:
             with self.subTest(outcome=outcome):
@@ -211,6 +212,21 @@ class ConnectorTests(AttachFixture):
         self.assertEqual(set(sent[0][1]), {"owner_id", "source_ref", "report"})
         self.assertEqual(self.status(job_id)["state"], "attached")
         self.assertEqual(connector.run_once(), "No pending import.")  # nothing dispatched twice
+
+    def test_pending_report_context_end_to_end(self):
+        history = json.loads(self.history.read_text())
+        history[0].update(query_used="plumber Shirley NY", search_location="Shirley, NY")
+        self.history.write_text(json.dumps(history))
+        job_id = self.attach().json()["id"]
+        connector, sent = self.connector((200, {"ok": True, "status": "queued", "contact_id": None}))
+        self.assertEqual(connector.run_once(), "Comparison research saved for the pending prospect.")
+        self.assertEqual(len(sent), 1)
+        self.assertEqual(sent[0][1]["report"]["query_used"], "plumber Shirley NY")
+        self.assertEqual(sent[0][1]["report"]["search_location"], "Shirley, NY")
+        self.assertEqual(self.status(job_id)["state"], "research_saved")
+        self.assertNotIn("contact_id", self.status(job_id))
+        self.assertEqual(connector.run_once(), "No pending import.")
+        self.assertEqual(len(sent), 1)
 
     def test_no_match_and_needs_review_do_not_stop_later_jobs(self):
         for body, expected, state in ((( 404, {"ok": False, "status": "no_contact"})), "No matching contact.", "no_match"), \
