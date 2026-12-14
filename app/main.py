@@ -63,6 +63,12 @@ if os.path.isdir(static_dir):
     app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
 
+@app.api_route("/favicon.ico", methods=["GET", "HEAD"], include_in_schema=False)
+async def site_favicon():
+    from fastapi.responses import FileResponse
+    return FileResponse(os.path.join(static_dir, "favicon.ico"), media_type="image/x-icon")
+
+
 # === LEADBOT SEO NOINDEX HEADER MIDDLEWARE START ===
 # Applies X-Robots-Tag: noindex, nofollow to every response except the
 # three public indexable pages (app.seo_meta.PUBLIC_INDEXABLE_PATHS) and
