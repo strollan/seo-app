@@ -1,0 +1,755 @@
+{
+  "version": 1,
+  "slug": "website-comparison-non-designers-judging-local-site",
+  "title": "Website Comparison for Non-Designers: Judging a Local Site Without Touching Code",
+  "dek": "How to compare local business websites without code: what to check for clarity, mobile use, content credibility, and maintenance signals.",
+  "intro_paragraphs": [
+    "If you have ever been handed two local business websites and asked which one is better, you know the awkward pause that follows. You are not a designer. You do not write code. And you may not be sure what \"better\" even means when both sites load and both have a phone number somewhere on them.",
+    "Much of what makes a local website work or fail is visible to anyone who looks carefully and asks the same questions in the same order. A website comparison at this level is not a design critique. It is a usability and credibility inspection, and you can run it from a phone in a parking lot.",
+    "This guide covers what to look at, what to ignore, and how to keep two sites from blurring together in your memory."
+  ],
+  "body_sections": [
+    {
+      "heading": "Why Non-Designers Can Still Judge a Website",
+      "paragraphs": [
+        "Design taste is subjective. Function is not.",
+        "You may not know whether two typefaces pair well or whether a color palette follows current fashion, and you do not need to. You can tell whether you found the phone number in five seconds. You can tell whether the page finished loading before you gave up. You can tell whether the business says what it does and where it operates. Those functional questions are the ones a non-designer can assess directly, and they are often central to whether a local visitor finds the site useful.",
+        "This matters because the alternative is outsourcing judgment entirely to whoever built the site, or to a tool that outputs a score you cannot interpret. Neither helps you compare two businesses you are trying to understand."
+      ],
+      "bullets": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Design taste is subjective. Function is not."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "You may not know whether two typefaces pair well or whether a color palette follows current fashion, and you do not need to. You can tell whether you found the phone number in five seconds. You can tell whether the page finished loading before you gave up. You can tell whether the business says what it does and where it operates. Those functional questions are the ones a non-designer can assess directly, and they are often central to whether a local visitor finds the site useful."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "This matters because the alternative is outsourcing judgment entirely to whoever built the site, or to a tool that outputs a score you cannot interpret. Neither helps you compare two businesses you are trying to understand."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Start With the Job the Site Is Supposed to Do",
+      "paragraphs": [
+        "Before you look at anything, write the job down in one sentence. For a local business it is usually some version of: help a nearby person decide whether to contact this business, and make contacting it easy."
+      ],
+      "bullets": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Before you look at anything, write the job down in one sentence. For a local business it is usually some version of: help a nearby person decide whether to contact this business, and make contacting it easy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "What a visitor needs in the first ten seconds",
+      "paragraphs": [
+        "A first-time local visitor is trying to answer a short list of questions:",
+        "If those answers are not available quickly, the site is failing at its job no matter how polished it looks. Watch yourself as you visit. If you catch yourself scrolling back up to hunt for the phone number, note that. Your own confusion is data."
+      ],
+      "bullets": [
+        "What does this business do?",
+        "Does it serve my area?",
+        "Can I reach it when I need it?",
+        "What does the next step look like?"
+      ],
+      "level": 3,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "A first-time local visitor is trying to answer a short list of questions:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "What does this business do?"
+              }
+            ],
+            [
+              {
+                "text": "Does it serve my area?"
+              }
+            ],
+            [
+              {
+                "text": "Can I reach it when I need it?"
+              }
+            ],
+            [
+              {
+                "text": "What does the next step look like?"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "If those answers are not available quickly, the site is failing at its job no matter how polished it looks. Watch yourself as you visit. If you catch yourself scrolling back up to hunt for the phone number, note that. Your own confusion is data."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Does the page answer the obvious questions",
+      "paragraphs": [
+        "Write the questions down before you visit, then tick them off. The items worth checking first include service area, hours, and a plain statement of what happens after someone submits a form.",
+        "A missing answer can frustrate a visitor. In practice, that frustration may send them back to the search results, where a competitor is one tap away. You cannot measure that loss from the outside, but you can see the conditions that could contribute to it."
+      ],
+      "bullets": [],
+      "level": 3,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Write the questions down before you visit, then tick them off. The items worth checking first include service area, hours, and a plain statement of what happens after someone submits a form."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "A missing answer can frustrate a visitor. In practice, that frustration may send them back to the search results, where a competitor is one tap away. You cannot measure that loss from the outside, but you can see the conditions that could contribute to it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "The Five-Minute First Impression Test: Do the mobile check first",
+      "paragraphs": [
+        "Load the site on your own phone, on cellular data rather than office wi-fi. That is closer to how a real local visitor arrives.",
+        "Then check four things:",
+        "Many local visitors arrive on a phone, so a site that is awkward on mobile is awkward for a large share of its audience."
+      ],
+      "bullets": [
+        "Can you tap every button without hitting the wrong one?",
+        "Does the text require pinch zooming?",
+        "Does anything scroll sideways?",
+        "Is there an obvious way to call or get directions?"
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Load the site on your own phone, on cellular data rather than office wi-fi. That is closer to how a real local visitor arrives."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Then check four things:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Can you tap every button without hitting the wrong one?"
+              }
+            ],
+            [
+              {
+                "text": "Does the text require pinch zooming?"
+              }
+            ],
+            [
+              {
+                "text": "Does anything scroll sideways?"
+              }
+            ],
+            [
+              {
+                "text": "Is there an obvious way to call or get directions?"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Many local visitors arrive on a phone, so a site that is awkward on mobile is awkward for a large share of its audience."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "What sits above the fold",
+      "paragraphs": [
+        "Above the fold on a phone is a narrow strip. If that strip is occupied by a rotating banner, a cookie notice, and a stock photo of a handshake, the business itself may be pushed out of view.",
+        "You are not looking for a specific layout. You are asking whether the most important information survived the trip to the top of the screen."
+      ],
+      "bullets": [],
+      "level": 3,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Above the fold on a phone is a narrow strip. If that strip is occupied by a rotating banner, a cookie notice, and a stock photo of a handshake, the business itself may be pushed out of view."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "You are not looking for a specific layout. You are asking whether the most important information survived the trip to the top of the screen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Load behavior on a normal connection",
+      "paragraphs": [
+        "You do not need a performance tool to notice the basics. Reload the page and watch for elements that jump around as they arrive. Layout shifting is more than a cosmetic problem: if a button moves while you are tapping it, you tap the wrong thing.",
+        "Time the load with your phone's stopwatch if you want a number to write down. A felt delay is a legitimate observation in a comparison."
+      ],
+      "bullets": [],
+      "level": 3,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "You do not need a performance tool to notice the basics. Reload the page and watch for elements that jump around as they arrive. Layout shifting is more than a cosmetic problem: if a button moves while you are tapping it, you tap the wrong thing."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Time the load with your phone's stopwatch if you want a number to write down. A felt delay is a legitimate observation in a comparison."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Judging Structure Without Reading Code: Headings and scannability",
+      "paragraphs": [
+        "Cover the body text and read only the headings. Do they form something like a table of contents, or are they decorative phrases that tell you nothing?",
+        "Then look at paragraph length. Long unbroken blocks are hard to scan. Shorter paragraphs make the page easier to use whether someone reads closely or just skims."
+      ],
+      "bullets": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Cover the body text and read only the headings. Do they form something like a table of contents, or are they decorative phrases that tell you nothing?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Then look at paragraph length. Long unbroken blocks are hard to scan. Shorter paragraphs make the page easier to use whether someone reads closely or just skims."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Navigation and page hierarchy",
+      "paragraphs": [
+        "Count the top-level menu items. A menu with a dozen entries spread across two levels can be harder to scan, though menu size alone does not tell you why it grew that way. More useful: count how many taps it takes to reach the most important action, which is usually \"contact us\" or \"get a quote.\""
+      ],
+      "bullets": [],
+      "level": 3,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Count the top-level menu items. A menu with a dozen entries spread across two levels can be harder to scan, though menu size alone does not tell you why it grew that way. More useful: count how many taps it takes to reach the most important action, which is usually \"contact us\" or \"get a quote.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "URLs and page naming",
+      "paragraphs": [
+        "You are not reading code when you look at the address bar. You are reading a name.",
+        "A readable address built from plain words is often easier to remember and share. A string of numbers and symbols can be harder to read at a glance. This is a limited observation, not a verdict, and it says little on its own about planning or maintenance.",
+        "Also try searching the site for a service you know it offers. If internal search returns nothing useful, that is a maintenance signal."
+      ],
+      "bullets": [],
+      "level": 3,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "You are not reading code when you look at the address bar. You are reading a name."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "A readable address built from plain words is often easier to remember and share. A string of numbers and symbols can be harder to read at a glance. This is a limited observation, not a verdict, and it says little on its own about planning or maintenance."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Also try searching the site for a service you know it offers. If internal search returns nothing useful, that is a maintenance signal."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Content Signals That Separate Strong Sites From Weak Ones: Specificity over adjectives",
+      "paragraphs": [
+        "Compare two sentences:",
+        "\"We are a trusted, reliable, high-quality provider committed to customer satisfaction.\"",
+        "\"We repair residential garage doors in and around Springfield, usually within two business days.\"",
+        "The second one tells you something. The first one could be pasted onto any business in any industry. Specificity is also easier to check, so it is a useful signal to note when a site stays general."
+      ],
+      "bullets": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Compare two sentences:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "\"We are a trusted, reliable, high-quality provider committed to customer satisfaction.\""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "\"We repair residential garage doors in and around Springfield, usually within two business days.\""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "The second one tells you something. The first one could be pasted onto any business in any industry. Specificity is also easier to check, so it is a useful signal to note when a site stays general."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Proof that is verifiable",
+      "paragraphs": [
+        "Look for things you could confirm if you wanted to: license numbers, certifications, photos of completed work, named staff, a physical address you could drive to.",
+        "Reviews deserve a careful look. Check whether the review count can be seen on the platform it came from, rather than only as a screenshot on the site. A business with few reviews might be new, or might be in a category where customers rarely leave them. Low review count and poor service are not the same thing, and treating them as the same will lead you to wrong conclusions."
+      ],
+      "bullets": [],
+      "level": 3,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Look for things you could confirm if you wanted to: license numbers, certifications, photos of completed work, named staff, a physical address you could drive to."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Reviews deserve a careful look. Check whether the review count can be seen on the platform it came from, rather than only as a screenshot on the site. A business with few reviews might be new, or might be in a category where customers rarely leave them. Low review count and poor service are not the same thing, and treating them as the same will lead you to wrong conclusions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Contact details and physical presence",
+      "paragraphs": [
+        "Check that the business name, address, and phone number are consistent everywhere they appear on the site, and that they match what you find in the business's map listing. Mismatches confuse visitors and can also confuse the systems that decide which local results to show. That is a reason to treat consistency as a quality signal, not proof that inconsistency caused any particular outcome."
+      ],
+      "bullets": [],
+      "level": 3,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Check that the business name, address, and phone number are consistent everywhere they appear on the site, and that they match what you find in the business's map listing. Mismatches confuse visitors and can also confuse the systems that decide which local results to show. That is a reason to treat consistency as a quality signal, not proof that inconsistency caused any particular outcome."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Technical Signals You Can Observe Without Tools You Do Not Understand: HTTPS and browser warnings",
+      "paragraphs": [
+        "Look at the address bar. Modern browsers mark unencrypted pages as not secure, and the warning tends to be more prominent on pages with forms. If a site asks for personal information on a page the browser is flagging, treat it as a stop sign and note it."
+      ],
+      "bullets": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Look at the address bar. Modern browsers mark unencrypted pages as not secure, and the warning tends to be more prominent on pages with forms. If a site asks for personal information on a page the browser is flagging, treat it as a stop sign and note it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Page speed you can feel",
+      "paragraphs": [
+        "If you want a number rather than a feeling, Google's PageSpeed Insights and Core Web Vitals reports are free and public. They measure real aspects of loading behavior and publish their own thresholds. You do not have to understand the methodology to read the result.",
+        "What matters for your comparison is consistency: if one site feels sluggish on the same phone at the same time of day, write that down."
+      ],
+      "bullets": [],
+      "level": 3,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "If you want a number rather than a feeling, Google's PageSpeed Insights and Core Web Vitals reports are free and public. They measure real aspects of loading behavior and publish their own thresholds. You do not have to understand the methodology to read the result."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "What matters for your comparison is consistency: if one site feels sluggish on the same phone at the same time of day, write that down."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Broken links and error pages",
+      "paragraphs": [
+        "Click the main menu, then the footer links, then any call to action you can find without submitting a real inquiry. A missing page on a primary link suggests nobody has checked the site in a while.",
+        "If the site has a form, at least verify that required fields behave and that a confirmation message appears. Do not send a real inquiry unless you intend to follow up on it."
+      ],
+      "bullets": [],
+      "level": 3,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Click the main menu, then the footer links, then any call to action you can find without submitting a real inquiry. A missing page on a primary link suggests nobody has checked the site in a while."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "If the site has a form, at least verify that required fields behave and that a confirmation message appears. Do not send a real inquiry unless you intend to follow up on it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Comparing Two Local Sites Side by Side: A simple scoring sheet",
+      "paragraphs": [
+        "Give each site a 1 to 5 score on the same short list:",
+        "Write one line of evidence next to every score. \"Contact visibility: 2, phone number only in the footer, no tap-to-call\" is worth more than a bare number, because it survives your memory fading."
+      ],
+      "bullets": [
+        "Clarity in the first ten seconds",
+        "Mobile tap comfort",
+        "Contact visibility",
+        "Specificity of content",
+        "Verifiable proof",
+        "Load feel",
+        "Maintenance signals, such as broken links or outdated years"
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Give each site a 1 to 5 score on the same short list:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Clarity in the first ten seconds"
+              }
+            ],
+            [
+              {
+                "text": "Mobile tap comfort"
+              }
+            ],
+            [
+              {
+                "text": "Contact visibility"
+              }
+            ],
+            [
+              {
+                "text": "Specificity of content"
+              }
+            ],
+            [
+              {
+                "text": "Verifiable proof"
+              }
+            ],
+            [
+              {
+                "text": "Load feel"
+              }
+            ],
+            [
+              {
+                "text": "Maintenance signals, such as broken links or outdated years"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Write one line of evidence next to every score. \"Contact visibility: 2, phone number only in the footer, no tap-to-call\" is worth more than a bare number, because it survives your memory fading."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Where comparison breaks down",
+      "paragraphs": [
+        "Two local businesses rarely have identical jobs. A restaurant and an emergency plumber are not judged by the same standard, and a site built for bookings will not look like a site built for phone calls.",
+        "There is also a limit to what you can see from outside. A technically plain site can still produce a lot of business because of reputation, location, or years of relationships. Do not treat a website score as a business quality score."
+      ],
+      "bullets": [],
+      "level": 3,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Two local businesses rarely have identical jobs. A restaurant and an emergency plumber are not judged by the same standard, and a site built for bookings will not look like a site built for phone calls."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "There is also a limit to what you can see from outside. A technically plain site can still produce a lot of business because of reputation, location, or years of relationships. Do not treat a website score as a business quality score."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Common Traps When Judging a Local Website",
+      "paragraphs": [],
+      "bullets": [
+        "Letting personal color and font preferences drive the verdict.",
+        "Assuming a template-built site is automatically worse. Many templates are competent.",
+        "Assuming a modern-looking site is fast. Appearance and performance are separate things.",
+        "Judging the homepage only. The page that brings in visitors is often a service page.",
+        "Condemning an entire site because one page is bad.",
+        "Treating a single observation as a pattern. Look at three or four pages before you generalize."
+      ],
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Letting personal color and font preferences drive the verdict."
+              }
+            ],
+            [
+              {
+                "text": "Assuming a template-built site is automatically worse. Many templates are competent."
+              }
+            ],
+            [
+              {
+                "text": "Assuming a modern-looking site is fast. Appearance and performance are separate things."
+              }
+            ],
+            [
+              {
+                "text": "Judging the homepage only. The page that brings in visitors is often a service page."
+              }
+            ],
+            [
+              {
+                "text": "Condemning an entire site because one page is bad."
+              }
+            ],
+            [
+              {
+                "text": "Treating a single observation as a pattern. Look at three or four pages before you generalize."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "What to Do With What You Learned",
+      "paragraphs": [
+        "If you are researching a local business before sales outreach, the site is a diagnostic tool, not a verdict. It tells you what the business prioritizes, how recently anyone paid attention, and which questions the owner may not have an answer for. The process described in How to Research a Local Business Before Sales Outreach fits neatly on top of this kind of site review.",
+        "If you are comparing a prospect's website to the competitor that currently outranks it, use Comparing a Prospect's Website to the Competitor That Outranks It for that side-by-side view.",
+        "Practically: keep two or three specific observations with evidence, lead with those in conversation, and leave the design opinions out. \"Your contact form has no confirmation message, and the address in the footer differs from your map listing\" is a useful opening. \"Your site looks dated\" is not.",
+        "You do not need to read code to compare local websites. You need a consistent set of questions, a phone, and the discipline to write down what you actually saw. Run the same inspection across three sites and the differences stop being a matter of taste."
+      ],
+      "bullets": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "If you are researching a local business before sales outreach, the site is a diagnostic tool, not a verdict. It tells you what the business prioritizes, how recently anyone paid attention, and which questions the owner may not have an answer for. The process described in How to Research a Local Business Before Sales Outreach fits neatly on top of this kind of site review."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "If you are comparing a prospect's website to the competitor that currently outranks it, use "
+            },
+            {
+              "text": "Comparing a Prospect's Website to the Competitor That Outranks It",
+              "href": "/compare-prospect-website-to-outranking-competitor"
+            },
+            {
+              "text": " for that side-by-side view."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "Practically: keep two or three specific observations with evidence, lead with those in conversation, and leave the design opinions out. \"Your contact form has no confirmation message, and the address in the footer differs from your map listing\" is a useful opening. \"Your site looks dated\" is not."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "spans": [
+            {
+              "text": "You do not need to read code to compare local websites. You need a consistent set of questions, a phone, and the discipline to write down what you actually saw. Run the same inspection across three sites and the differences stop being a matter of taste."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "seo_title": "Website Comparison for Non-Designers: Judging a Local Site Without Code",
+  "meta_description": "How to compare local business websites without code: what to check for clarity, mobile use, content credibility, and maintenance signals.",
+  "hero_image": {
+    "alt": "Person comparing two local business websites on a phone and a laptop",
+    "url": "/static/images/resources/imported/website-comparison-non-designers-judging-local-site/hero.png"
+  },
+  "inline_images": [
+    {
+      "alt": "Handwritten website comparison sheet scoring two local businesses on clarity, mobile use, and contact details",
+      "placement_after_section": 3,
+      "url": "/static/images/resources/imported/website-comparison-non-designers-judging-local-site/inline-1.png"
+    }
+  ],
+  "resource_card": {
+    "topic": "verification",
+    "summary": "How to compare local business websites without code: what to check for clarity, mobile use, content credibility, and maintenance signals."
+  },
+  "intro_blocks": [
+    {
+      "type": "paragraph",
+      "spans": [
+        {
+          "text": "If you have ever been handed two local business websites and asked which one is better, you know the awkward pause that follows. You are not a designer. You do not write code. And you may not be sure what \"better\" even means when both sites load and both have a phone number somewhere on them."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "spans": [
+        {
+          "text": "Much of what makes a local website work or fail is visible to anyone who looks carefully and asks the same questions in the same order. A website comparison at this level is not a design critique. It is a usability and credibility inspection, and you can run it from a phone in a parking lot."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "spans": [
+        {
+          "text": "This guide covers what to look at, what to ignore, and how to keep two sites from blurring together in your memory."
+        }
+      ]
+    }
+  ],
+  "body_format": 2,
+  "unlinked_links": [],
+  "modified_at": "2026-12-15T17:00:58.903526+00:00"
+}
