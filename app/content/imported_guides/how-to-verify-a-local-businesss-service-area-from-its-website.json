@@ -363,7 +363,28 @@
           "type": "paragraph",
           "spans": [
             {
-              "text": "Structured data is worth checking because it is machine-readable and often mirrors what the business tells search engines. If the markup includes an area served property, that is a claim, not a fact. The same applies to the Google Business Profile, which is worth checking separately before outreach since service area settings there can be configured independently of the website."
+              "text": "Structured data is worth checking because it is machine-readable and often mirrors what the business tells search engines. If the markup includes an "
+            },
+            {
+              "text": "area served property",
+              "href": "https://schema.org/areaServed"
+            },
+            {
+              "text": ", that is a claim, not a fact. The same applies to the Google Business Profile, which is worth "
+            },
+            {
+              "text": "checking separately before outreach",
+              "href": "/check-google-business-profile-before-outreach"
+            },
+            {
+              "text": " since "
+            },
+            {
+              "text": "service area settings there",
+              "href": "https://support.google.com/business/answer/9157481"
+            },
+            {
+              "text": " can be configured independently of the website."
             }
           ]
         }
@@ -628,7 +649,14 @@
           "type": "paragraph",
           "spans": [
             {
-              "text": "It also shapes the questions worth asking on a call. If the website is ambiguous about coverage, that ambiguity is a legitimate opening rather than a reason to skip the prospect."
+              "text": "It also shapes "
+            },
+            {
+              "text": "the questions worth asking on a call",
+              "href": "/website-clues-sales-call-questions"
+            },
+            {
+              "text": ". If the website is ambiguous about coverage, that ambiguity is a legitimate opening rather than a reason to skip the prospect."
             }
           ]
         }
