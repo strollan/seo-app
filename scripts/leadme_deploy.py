@@ -92,6 +92,7 @@ SSH_CONNECT_TIMEOUT = 10
 SSH_COMMAND_TIMEOUT = 30
 GIT_TIMEOUT = 30
 GIT_FETCH_TIMEOUT = 120
+GIT_PUSH_TIMEOUT = 240
 CURL_TIMEOUT = 15
 COMPILE_TIMEOUT = 60
 RESTART_WAIT_SECONDS = 3
@@ -815,10 +816,27 @@ def divergence_state(repo=None, branch=PRIMARY_BRANCH):
     return "in-sync", ahead, behind
 
 
-def push_origin(repo=None, branch=PRIMARY_BRANCH, timeout=60):
+def push_origin(repo=None, branch=PRIMARY_BRANCH, timeout=GIT_PUSH_TIMEOUT):
+    """Push once, and let the remote decide whether a failed push arrived.
+
+    A timeout or dropped connection says nothing about whether the server
+    already accepted the commit. Only an exact match between the remote branch
+    and the local one turns such a push into a success; anything else, including
+    a remote that cannot be read, stays a failure. Nothing is pushed twice.
+    """
     repo = _repo_path(repo)
     res = run_local(["git", "push", "origin", branch], cwd=repo, timeout=timeout)
-    return res.ok, (res.stdout + res.stderr).strip()
+    detail = (res.stdout + res.stderr).strip()
+    if res.ok:
+        return True, detail
+    ref = f"refs/heads/{branch}"
+    local = run_local(["git", "rev-parse", "--verify", ref], cwd=repo, timeout=10)
+    remote = run_local(["git", "ls-remote", "origin", ref], cwd=repo, timeout=GIT_FETCH_TIMEOUT)
+    local_sha = local.stdout.strip() if local.ok else ""
+    remote_sha = (remote.stdout.split() or [""])[0] if remote.ok else ""
+    if local_sha and remote_sha == local_sha:
+        return True, f"{detail}\nremote {branch} already has {local_sha[:7]}; push arrived".strip()
+    return False, f"{detail}\nremote {branch} is {remote_sha[:7] or 'unreadable'}; push not confirmed".strip()
 
 
 def local_python_for_compile():

@@ -866,5 +866,73 @@ class FetchTimeoutTests(unittest.TestCase):
         self.assertEqual(ld.SSH_COMMAND_TIMEOUT, 30)
 
 
+class PushConfirmationTests(unittest.TestCase):
+    """Real git against a throwaway local remote; nothing leaves the machine."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.bare, self.repo = Path(tmp.name) / "origin.git", Path(tmp.name) / "work"
+        self.git("init", "-q", "--bare", str(self.bare), cwd=tmp.name)
+        self.git("init", "-q", "-b", "main", str(self.repo), cwd=tmp.name)
+        self.git("remote", "add", "origin", str(self.bare))
+        self.commit("one")
+        self.git("push", "-q", "origin", "main")
+        self.commit("two")
+
+    def git(self, *args, cwd=None):
+        return subprocess.run(["git", *args], cwd=cwd or self.repo, check=True,
+                              capture_output=True, text=True).stdout.strip()
+
+    def commit(self, name):
+        (self.repo / name).write_text(name)
+        self.git("add", name)
+        self.git("-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", name)
+
+    def remote_sha(self):
+        return self.git("rev-parse", "refs/heads/main", cwd=self.bare)
+
+    def hook(self, name, body):
+        path = self.bare / "hooks" / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_text("#!/bin/sh\n" + body)
+        path.chmod(0o755)
+
+    def push(self, timeout=20):
+        return ld.push_origin(repo=self.repo, branch="main", timeout=timeout)
+
+    def test_normal_push(self):
+        ok, _ = self.push()
+        self.assertTrue(ok)
+        self.assertEqual(self.remote_sha(), self.git("rev-parse", "HEAD"))
+
+    def test_timeout_after_the_commit_arrived_is_success(self):
+        self.hook("post-receive", "sleep 3\n")
+        ok, detail = self.push(timeout=1)
+        self.assertTrue(ok, detail)
+        self.assertIn("TIMEOUT after 1s", detail)
+        self.assertIn("push arrived", detail)
+
+    def test_rejected_push_stays_a_failure(self):
+        before = self.remote_sha()
+        self.hook("pre-receive", "exit 1\n")
+        ok, detail = self.push()
+        self.assertFalse(ok)
+        self.assertIn("push not confirmed", detail)
+        self.assertEqual(self.remote_sha(), before)
+
+    def test_unreadable_remote_stays_a_failure(self):
+        self.git("remote", "set-url", "origin", str(self.bare) + "-missing")
+        ok, detail = self.push()
+        self.assertFalse(ok)
+        self.assertIn("unreadable", detail)
+
+    def test_default_allows_a_slow_upload(self):
+        with mock.patch.object(ld, "run_local", return_value=ld.CmdResult(0, "", "")) as run:
+            ld.push_origin(repo=self.repo)
+        run.assert_called_once()
+        self.assertEqual(run.call_args.kwargs["timeout"], 240)
+
+
 if __name__ == "__main__":
     unittest.main()
