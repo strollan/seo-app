@@ -945,14 +945,14 @@ body.report-page {
 
 </style>
 
-<link rel="stylesheet" href="/static/css/styles.css?v=2026-07-08-report-nav-fix">
+<link rel="stylesheet" href="/static/css/styles.css?v=2026-12-28-a11y">
 </head>
 <body class="report-page">
 
 
 
 <div class="container">
-    <div class="hero">
+    <div class="hero" role="banner">
         <div class="header">
             <div class="header-left">
                 {% if logo_url %}
@@ -967,7 +967,7 @@ body.report-page {
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
 </button>
 
-<div class="report-actions header-actions" id="reportNav">
+<div class="report-actions header-actions" id="reportNav" role="navigation" aria-label="Main">
     <a href="/index" class="btn">← Home</a>
     <a href="/lead-bot" class="btn">Lead Finder</a>
     {% if user %}
@@ -990,7 +990,7 @@ body.report-page {
 
         </div>
 
-<div class="card">
+<div class="card" role="main">
 <div class="section">
 
             <h2>Comparison Overview</h2>
@@ -1181,7 +1181,7 @@ body.report-page {
                     Use this section to prioritize the gaps that have measurable demand.
                 </p>
 
-                <div class="table-wrap">
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens">
                 <table class="volume-opportunity-table">
                     <thead>
                         <tr>
@@ -1275,7 +1275,7 @@ body.report-page {
 {% if site_score_breakdown is defined and site_score_breakdown %}
         <div class="section">
             <h2>Score Breakdown</h2>
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens">
                 <table class="score-table">
                     <thead>
                         <tr>
@@ -1359,7 +1359,7 @@ body.report-page {
 
     </div>
 </div>
-<script src="/static/js/mobile-nav.js" defer></script>
+<script src="/static/js/mobile-nav.js?v=2026-12-28-a11y" defer></script>
 <script>
 setInterval(() => {
     fetch(window.location.href, { method: "HEAD" })

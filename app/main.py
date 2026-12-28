@@ -2597,6 +2597,22 @@ async def privacy_policy_page(request: Request):
     )
 
 
+@app.get("/accessibility", response_class=HTMLResponse)
+async def accessibility_page(request: Request):
+    return templates.TemplateResponse(
+        request,
+        "accessibility.html",
+        {
+            "request": request,
+            "logo_url": safe_logo_url(),
+            "user": auth_current_user(request),
+            "seo_meta_html": seo_meta.render_seo_meta_html(
+                seo_meta.ACCESSIBILITY_PAGE
+            ),
+        },
+    )
+
+
 def render_public_guide(request: Request, template_name, page, faq):
     return templates.TemplateResponse(
         request,
@@ -11336,12 +11352,12 @@ document.addEventListener("click", function (event) {
 
 
 def auth_login_page(error="", message=""):
-    error_html = f'<div class="auth-error">{error}</div>' if error else ""
-    message_html = f'<div class="auth-success">{message}</div>' if message else ""
+    error_html = f'<div class="auth-error" role="alert" tabindex="-1" autofocus>{error}</div>' if error else ""
+    message_html = f'<div class="auth-success" role="status">{message}</div>' if message else ""
 
     return AuthHTMLResponse(f"""
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11479,7 +11495,7 @@ button {{
 </style>
 </head>
 <body>
-    <form class="auth-card" method="post" action="/login">
+    <main><form class="auth-card" method="post" action="/login">
 
 <div style="text-align:center; margin:0 0 16px;">
     <a href="/" style="display:inline-block; text-decoration:none;">
@@ -11505,9 +11521,9 @@ button {{
         <p>Sign in to access protected tools.</p>
         {error_html}
         {message_html}
-        <label>Username or Email</label>
-        <input name="username" autocomplete="username" maxlength="254" required>
-        <label>Password</label>
+        <label for="login-username">Username or Email</label>
+        <input id="login-username" name="username" autocomplete="username" maxlength="254" required>
+        <label for="login-password">Password</label>
         <div class="password-row">
             <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
             <button type="button" class="password-toggle" data-password-toggle="login-password" aria-label="Show password">Show</button>
@@ -11519,7 +11535,7 @@ button {{
             <a href="/create-account">Create Account</a>
         </div>
         <p class="auth-privacy-note">{_ACCOUNT_PRIVACY_NOTE}</p>
-    </form>
+    </form></main>
 {_PASSWORD_TOGGLE_SCRIPT}
 </body>
 </html>
@@ -11596,13 +11612,13 @@ def auth_logout(request: AuthRequest):
 def signup_page(error="", username="", email=""):
     import html as signup_html
 
-    error_html = f'<div class="auth-error">{signup_html.escape(error)}</div>' if error else ""
+    error_html = f'<div class="auth-error" role="alert" tabindex="-1" autofocus>{signup_html.escape(error)}</div>' if error else ""
     username_value = signup_html.escape(username or "")
     email_value = signup_html.escape(email or "")
 
     return AuthHTMLResponse(f"""
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11740,7 +11756,7 @@ button {{
 </style>
 </head>
 <body>
-    <form class="auth-card" method="post" action="/signup">
+    <main><form class="auth-card" method="post" action="/signup">
 
 <div style="text-align:center; margin:0 0 16px;">
     <a href="/" style="display:inline-block; text-decoration:none;">
@@ -11766,19 +11782,19 @@ button {{
         <p>Create a standard LeadMeLeads account.</p>
         {error_html}
 
-        <label>Username</label>
-        <input name="username" type="text" autocomplete="username" value="{username_value}" maxlength="150" required>
+        <label for="signup-username">Username</label>
+        <input id="signup-username" name="username" type="text" autocomplete="username" value="{username_value}" maxlength="150" required>
 
-        <label>Email</label>
-        <input name="email" type="email" autocomplete="email" value="{email_value}" maxlength="254" required>
+        <label for="signup-email">Email</label>
+        <input id="signup-email" name="email" type="email" autocomplete="email" value="{email_value}" maxlength="254" required>
 
-        <label>Password</label>
+        <label for="signup-password">Password</label>
         <div class="password-row">
             <input id="signup-password" name="password" type="password" autocomplete="new-password" required>
             <button type="button" class="password-toggle" data-password-toggle="signup-password" aria-label="Show password">Show</button>
         </div>
 
-        <label>Confirm Password</label>
+        <label for="signup-confirm-password">Confirm Password</label>
         <div class="password-row">
             <input id="signup-confirm-password" name="confirm_password" type="password" autocomplete="new-password" required>
             <button type="button" class="password-toggle" data-password-toggle="signup-confirm-password" aria-label="Show password">Show</button>
@@ -11797,7 +11813,7 @@ button {{
             <a href="/login">Log In</a> &nbsp;|&nbsp; <a href="/">Back to Home</a>
         </div>
         <p class="auth-privacy-note">{_ACCOUNT_PRIVACY_NOTE}</p>
-    </form>
+    </form></main>
 {_PASSWORD_TOGGLE_SCRIPT}
 </body>
 </html>
@@ -12024,7 +12040,7 @@ def _send_reset_email(to_email, reset_url):
 def forgot_password_page(message="", error="", dev_link=""):
     import html as _html
 
-    error_html = f'<div class="auth-error">{_html.escape(error)}</div>' if error else ""
+    error_html = f'<div class="auth-error" role="alert" tabindex="-1" autofocus>{_html.escape(error)}</div>' if error else ""
     message_html = f'<div class="auth-success">{_html.escape(message)}</div>' if message else ""
     dev_link_html = ""
     if dev_link:
@@ -12036,7 +12052,7 @@ def forgot_password_page(message="", error="", dev_link=""):
 
     return AuthHTMLResponse(f"""
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12122,7 +12138,7 @@ button {{
 </style>
 </head>
 <body>
-    <form class="auth-card" method="post" action="/forgot-password">
+    <main><form class="auth-card" method="post" action="/forgot-password">
         
 <div style="text-align:center; margin:0 0 16px;">
     <a href="/" style="display:inline-block; text-decoration:none;">
@@ -12149,11 +12165,11 @@ button {{
         {error_html}
         {message_html}
         {dev_link_html}
-        <label>Username or Email</label>
-        <input name="identifier" type="text" autocomplete="username" maxlength="254" required>
+        <label for="forgot-identifier">Username or Email</label>
+        <input id="forgot-identifier" name="identifier" type="text" autocomplete="username" maxlength="254" required>
         <button type="submit">Send Reset Link</button>
         <div class="auth-links"><a href="/login">Back to Login</a></div>
-    </form>
+    </form></main>
 </body>
 </html>
 """)
@@ -12279,12 +12295,12 @@ def forgot_password_post(request: AuthRequest, identifier: str = AuthForm(...)):
 def reset_password_page(token="", error=""):
     import html as _html
 
-    error_html = f'<div class="auth-error">{_html.escape(error)}</div>' if error else ""
+    error_html = f'<div class="auth-error" role="alert" tabindex="-1" autofocus>{_html.escape(error)}</div>' if error else ""
     safe_token = _html.escape(token or "")
 
     return AuthHTMLResponse(f"""
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12325,7 +12341,7 @@ button {{
 </style>
 </head>
 <body>
-    <form class="auth-card" method="post" action="/reset-password">
+    <main><form class="auth-card" method="post" action="/reset-password">
         
 <div style="text-align:center; margin:0 0 16px;">
     <a href="/" style="display:inline-block; text-decoration:none;">
@@ -12344,12 +12360,12 @@ button {{
         <p>Enter your new password below.</p>
         {error_html}
         <input type="hidden" name="token" value="{safe_token}">
-        <label>New Password</label>
+        <label for="reset-password-password">New Password</label>
         <div class="password-row">
             <input id="reset-password-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
             <button type="button" class="password-toggle" data-password-toggle="reset-password-password" aria-label="Show password">Show</button>
         </div>
-        <label>Confirm New Password</label>
+        <label for="reset-password-confirm">Confirm New Password</label>
         <div class="password-row">
             <input id="reset-password-confirm" name="confirm_password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
             <button type="button" class="password-toggle" data-password-toggle="reset-password-confirm" aria-label="Show password">Show</button>
@@ -12357,7 +12373,7 @@ button {{
         <div class="small-note">Password must be at least 12 characters.</div>
         <button type="submit">Set New Password</button>
         <div class="auth-links"><a href="/login">Back to Login</a></div>
-    </form>
+    </form></main>
 {_PASSWORD_TOGGLE_SCRIPT}
 </body>
 </html>
@@ -12367,7 +12383,7 @@ button {{
 def reset_password_invalid_page():
     return AuthHTMLResponse("""
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12391,7 +12407,7 @@ a { color: #1e3a8a; font-weight: 800; text-decoration: none; }
 </style>
 </head>
 <body>
-    <div class="auth-card">
+    <main class="auth-card">
 
 <div style="text-align:center; margin:0 0 16px;">
     <a href="/" style="display:inline-block; text-decoration:none;">
@@ -12409,7 +12425,7 @@ a { color: #1e3a8a; font-weight: 800; text-decoration: none; }
         <h1>Link Expired or Invalid</h1>
         <p>This reset link has expired or has already been used.</p>
         <p><a href="/forgot-password">Request a new reset link</a></p>
-    </div>
+    </main>
 </body>
 </html>
 """)
@@ -12596,7 +12612,7 @@ def contact_page(
 ):
     import html as _html
 
-    error_html = f'<div class="auth-error">{_html.escape(error)}</div>' if error else ""
+    error_html = f'<div class="auth-error" role="alert" tabindex="-1" autofocus>{_html.escape(error)}</div>' if error else ""
 
     if success:
         return AuthHTMLResponse(_contact_page_html(
@@ -12633,17 +12649,17 @@ def contact_page(
     form_html = f"""
         {error_html}
         <form method="post" action="/contact" id="contact-form">
-            <label>Email</label>
-            <input name="email" type="email" autocomplete="email" maxlength="{CONTACT_MAX_EMAIL_LENGTH}" value="{email_safe}" required>
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="{CONTACT_MAX_EMAIL_LENGTH}" value="{email_safe}" required>
 
-            <label>Reason</label>
-            <select name="reason" required>{reason_options_html}</select>
+            <label for="contact-reason">Reason</label>
+            <select id="contact-reason" name="reason" required>{reason_options_html}</select>
 
-            <label>Message</label>
-            <textarea name="message" maxlength="{CONTACT_MAX_MESSAGE_LENGTH}" required>{message_safe}</textarea>
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" maxlength="{CONTACT_MAX_MESSAGE_LENGTH}" required>{message_safe}</textarea>
 
-            <label>Page URL <span style="font-weight:600; color:#94a3b8;">(optional)</span></label>
-            <input name="page_url" type="text" maxlength="{CONTACT_MAX_PAGE_URL_LENGTH}" value="{page_url_safe}">
+            <label for="contact-page-url">Page URL <span style="font-weight:600; color:#64748b;">(optional)</span></label>
+            <input id="contact-page-url" name="page_url" type="text" maxlength="{CONTACT_MAX_PAGE_URL_LENGTH}" value="{page_url_safe}">
 
             <div aria-hidden="true" style="position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; overflow:hidden;">
                 <label for="contact-website">Leave this field blank</label>
@@ -12685,7 +12701,7 @@ def contact_page(
 def _contact_page_html(body_html):
     return f"""
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12751,7 +12767,7 @@ button:disabled {{
 </style>
 </head>
 <body>
-    <div class="auth-card">
+    <main class="auth-card">
         <div style="text-align:center; margin:0 0 16px;">
             <a href="/" style="display:inline-block; text-decoration:none;">
                 <img
@@ -12770,7 +12786,8 @@ button:disabled {{
         <p>Found a problem, bad lead, spam result, or something that just looks wrong?
         Send it here and we&rsquo;ll take a look.</p>
         {body_html}
-    </div>
+        <div class="auth-links"><a href="/accessibility">Accessibility</a></div>
+    </main>
 </body>
 </html>
 """
@@ -14101,7 +14118,7 @@ def leadbot_live_page(job_id: str, request: AuthRequest):
 
     return AuthHTMLResponse(f"""
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14495,6 +14512,10 @@ body.leadbot-live-final .live-progress-bar {{
 }}
 /* === LEADBOT CANCELLED FINAL STATE CSS END === */
 
+@media (prefers-reduced-motion: reduce) {{
+    .pulse, .live-console-body:after, .live-progress-bar {{ animation: none !important; }}
+}}
+
 /* === DIRECT LIVE CONSOLE CSS END === */
 
 </style>
@@ -14508,7 +14529,7 @@ body.leadbot-live-final .live-progress-bar {{
                 <h1>Lead Finder Live Scan</h1>
                 <p>Leads appear as they are found. Contact details fill in as they're checked.</p>
             </div>
-            <nav class="nav">
+            <nav class="nav" aria-label="Main">
                 <a href="/lead-bot">Lead Finder</a>
                 <a href="/compare">Compare URL</a>
                 <a href="/">Home</a>
@@ -14518,7 +14539,7 @@ body.leadbot-live-final .live-progress-bar {{
     </section>
 
     <section class="status">
-        <div id="message"><span class="pulse"></span>Starting...</div>
+        <div role="status"><div id="message"><span class="pulse"></span>Starting...</div></div>
         <div class="status-grid">
             <div class="stat"><b id="found">0</b><span>Found</span></div>
             <div class="stat"><b id="cached">0</b><span>Loaded From Cache</span></div>

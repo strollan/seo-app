@@ -148,7 +148,7 @@ class ExistingMobileSafetyNetsStillIntactTests(unittest.TestCase):
         # scroll must be scoped to the table, not the page.
         for match in re.finditer(r"<table\b", self.html):
             preceding = self.html[: match.start()]
-            last_table_wrap_open = preceding.rfind('<div class="table-wrap">')
+            last_table_wrap_open = preceding.rfind('<div class="table-wrap"')
             last_table_wrap_close = preceding.rfind("</div>")
             self.assertGreater(
                 last_table_wrap_open,

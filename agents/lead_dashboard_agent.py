@@ -1235,7 +1235,7 @@ def render_lead_dashboard(file="", current_user=None, csrf_token=""):
 
     page = """
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1406,7 +1406,7 @@ input {
 .leadbot-value-explanation {
     margin: 0 0 18px;
     max-width: 900px;
-    color: #64748b;
+    color: #475569;
     font-size: 13px;
     line-height: 1.45;
 }
@@ -2902,7 +2902,7 @@ main#results .results-top {
 
 .export-file-date {
     margin-top: 3px;
-    color: #64748b;
+    color: #475569;
     font-size: 10px;
     font-weight: 700;
 }
@@ -3836,7 +3836,7 @@ body:not(.leadbot-live-page) a[href*="/lead-bot/block-domains"] {
     <p class="leadbot-value-explanation">Google helps you find businesses. LeadMeLeads helps you decide which are worth contacting.<br>We organize potential leads and contact details in one place, ready to review and export.</p>
     <p class="leadbot-education-link">New to prospecting? Read <a href="/what-makes-a-good-lead">What Makes a Good Lead?</a> or browse <a href="/resources">lead generation resources</a>.</p>
     <div class="app-nav-overlay" data-nav-overlay></div>
-<script src="/static/js/mobile-nav.js" defer></script>
+<script src="/static/js/mobile-nav.js?v=2026-12-28-a11y" defer></script>
 <script>window.LEADBOT_CSRF_TOKEN = "__CSRF_TOKEN__"; window.LEADBOT_IS_GUEST = __IS_GUEST_JS__;</script>
 
 
@@ -3853,10 +3853,10 @@ body:not(.leadbot-live-page) a[href*="/lead-bot/block-domains"] {
                 <input id="leadbotMarketInput" name="market" value="" placeholder="Albany, NY or 10001" required>
                 <p class="leadbot-field-error" id="leadbotMarketError" hidden>Enter a city, state, or ZIP code.</p>
 
-                <label>Own Domain</label>
-                <input name="own_domain" value="" placeholder="yourdomain.com (optional)">
+                <label><span>Own Domain</span>
+                <input name="own_domain" value="" placeholder="yourdomain.com (optional)"></label>
 
-                <label>Scan Size</label>
+                <label for="scanSizePreset">Scan Size</label>
                 <select id="scanSizePreset" class="leadbot-select">
                     <option value="preview">Preview — 1 lead</option>
                     <option value="quick">Quick — 8 leads</option>
@@ -8439,12 +8439,14 @@ body.leadbot-live-page button[data-action="block"] {
         background: #07152f !important;
         box-shadow: -18px 0 50px rgba(0,0,0,.35) !important;
         transform: translateX(100%) !important;
-        transition: transform .2s ease !important;
+        visibility: hidden !important;
+        transition: transform .2s ease, visibility .2s !important;
         z-index: 1001 !important;
     }
 
     #leadbotNav.is-open {
         transform: translateX(0) !important;
+        visibility: visible !important;
     }
 
     #leadbotNav a {

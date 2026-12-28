@@ -1165,7 +1165,8 @@ label {
         background: #07152f !important;
         box-shadow: -18px 0 50px rgba(0,0,0,.35) !important;
         transform: translateX(100%) !important;
-        transition: transform .2s ease !important;
+        visibility: hidden !important;
+        transition: transform .2s ease, visibility .2s !important;
         z-index: 1001 !important;
     }
 
@@ -1173,6 +1174,7 @@ label {
     #historyNav.is-open,
     #reportNav.is-open {
         transform: translateX(0) !important;
+        visibility: visible !important;
     }
 
     #compareNav a,

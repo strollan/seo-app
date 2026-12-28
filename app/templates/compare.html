@@ -572,7 +572,7 @@ button:hover {
 </style>
     <link rel="icon" href="/static/favicon.ico?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png?v=2">
-<link rel="stylesheet" href="/static/css/styles.css?v=2026-09-14-canonical-header">
+<link rel="stylesheet" href="/static/css/styles.css?v=2026-12-28-a11y">
 <style>
 /* static/css/styles.css locks .logo to height:81px + max-width:180px !important,
    which forces object-fit:contain to shrink this logo's actual visible content
@@ -689,6 +689,7 @@ body {
     {% set page_sub = "Enter two URLs to compare title tags, meta descriptions, headings, content depth, internal links, and image alt text side by side." %}
     {% include "_public_header.html" %}
 
+    <main>
     <div class="card">
         {% if top_competitor %}
         <section class="top-competitor-panel" aria-labelledby="topCompetitorTitle">
@@ -744,7 +745,7 @@ body {
                 <button type="submit" id="runBtn">Analyze Pages</button>
             </div>
 
-            <div class="loading" id="loadingMsg">
+            <div class="loading" id="loadingMsg" role="status">
                 <span class="spinner"></span>
                 Analyzing pages and extracting SEO signals...
             </div>
@@ -764,9 +765,10 @@ body {
         <h2>What the tool does not promise</h2>
         <p>This is a single-page comparison of publicly visible HTML. It does not check backlinks, page speed, or search rankings, and it cannot predict where either page will rank. Use it to find visible gaps quickly, not as a guarantee of results.</p>
     </section>
+    </main>
                 </div>
 
-<script src="/static/js/mobile-nav.js" defer></script>
+<script src="/static/js/mobile-nav.js?v=2026-12-28-a11y" defer></script>
 <script>
 const form = document.getElementById("analyzeForm");
 const button = document.getElementById("runBtn");

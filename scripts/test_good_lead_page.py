@@ -281,7 +281,7 @@ class GoodLeadMobileLayoutSafetyTests(unittest.TestCase):
     def test_mobile_nav_toggle_and_overlay_present(self):
         self.assertIn("data-nav-toggle", self.body)
         self.assertIn("data-nav-overlay", self.body)
-        self.assertIn('src="/static/js/mobile-nav.js"', self.body)
+        self.assertIn('src="/static/js/mobile-nav.js?v=', self.body)
 
     def test_section_paragraphs_have_overflow_wrap_protection(self):
         rule = re.search(r"\.good-lead-content \.section p\s*\{([^}]*)\}", self.body)

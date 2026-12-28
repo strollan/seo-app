@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex, nofollow">
 
     <link rel="icon" href="/static/favicon.ico?v=2">
-    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="/static/css/styles.css?v=2026-12-28-a11y">
 
     <style>
         body {
@@ -228,12 +228,29 @@
             .settings-card.full {
                 grid-column: auto;
             }
+
+            .settings-header-left {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .settings-logo {
+                max-width: 100%;
+                height: auto;
+            }
+
+            .settings-grid > *,
+            .settings-header > * {
+                min-width: 0;
+                max-width: 100%;
+                overflow-wrap: anywhere;
+            }
         }
     </style>
 </head>
 
 <body>
-    <div class="settings-wrap">
+    <div class="settings-wrap" role="main">
         <div class="settings-header">
             <div class="settings-header-left">
                 <a href="/">

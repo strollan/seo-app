@@ -273,6 +273,15 @@ PRIVACY_POLICY_PAGE = SeoPage(
     canonical_path="/privacy-policy",
 )
 
+ACCESSIBILITY_PAGE = SeoPage(
+    title="Accessibility | LeadMeLeads",
+    description=(
+        "How LeadMeLeads works toward WCAG 2.2 AA, known limitations, and "
+        "how to report an accessibility problem."
+    ),
+    canonical_path="/accessibility",
+)
+
 # Single source of truth for the /what-makes-a-good-lead FAQ: the same
 # list drives both the visible FAQ section (rendered by the Jinja
 # template) and the FAQPage JSON-LD below, so the schema can never drift
@@ -647,7 +656,7 @@ p {{ margin: 0 0 22px; color: #64748b; }}
 </style>
 </head>
 <body>
-<div class="notfound-card">
+<main class="notfound-card">
 <h1>Page Not Found</h1>
 <p>The page you're looking for doesn't exist or may have moved.</p>
 <div class="notfound-links">
@@ -656,7 +665,7 @@ p {{ margin: 0 0 22px; color: #64748b; }}
 <a href="/compare">Compare</a>
 <a href="/resources">Resources</a>
 </div>
-</div>
+</main>
 </body>
 </html>
 """

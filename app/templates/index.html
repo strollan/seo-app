@@ -270,12 +270,14 @@ a {
         background: rgba(7, 21, 47, .98);
         box-shadow: -18px 0 50px rgba(0,0,0,.35);
         transform: translateX(100%);
-        transition: transform .2s ease;
+        visibility: hidden;
+        transition: transform .2s ease, visibility .2s;
         z-index: 1001;
     }
 
     .home-header #compareNav.is-open {
         transform: translateX(0);
+        visibility: visible;
     }
 
     .home-header #compareNav a {
@@ -451,7 +453,7 @@ a {
 .preview-top span {
     display: block;
     margin-top: 3px;
-    color: #64748b;
+    color: #475569;
     font-size: 13px;
 }
 
@@ -504,6 +506,9 @@ a {
 }
 
 .fake-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-height: 46px;
     border-radius: 13px;
     background: #1e3a8a;
@@ -559,7 +564,7 @@ a {
 
 .result-main p {
     margin: 5px 0 0;
-    color: #64748b;
+    color: #475569;
     font-size: 13px;
     line-height: 1.4;
 }
@@ -589,7 +594,7 @@ a {
     align-items: center;
     padding: 12px 20px 4px;
     font-size: 12px;
-    color: #64748b;
+    color: #475569;
     font-weight: 700;
 }
 
@@ -731,7 +736,7 @@ a {
 .footer-note {
     text-align: center;
     margin-top: 32px;
-    color: rgba(219, 234, 254, 0.58);
+    color: rgba(219, 234, 254, 0.75);
     font-size: 14px;
     letter-spacing: 0.01em;
 }
@@ -852,7 +857,7 @@ a {
 }
 
 .secondary .muted-note {
-    color: #64748b;
+    color: #475569;
 }
 
 .final-cta {
@@ -1079,7 +1084,7 @@ a {
                 <div class="search-strip">
                     <div class="fake-input">plumber</div>
                     <div class="fake-input">Albany, NY</div>
-                    <button class="fake-button" type="button">Find Leads</button>
+                    <span class="fake-button">Find Leads</span>
                 </div>
 
                 <div class="results-header">
@@ -1322,9 +1327,10 @@ a {
         LeadMeLeads is built for local prospecting, quick research, and practical outreach.
         Browse our <a href="/resources">lead generation resources</a>, including
         <a href="/what-makes-a-good-lead">what makes a good lead</a>. Found a problem?
-        <a href="/contact">Contact us</a>. Read our <a href="/privacy-policy">Privacy Policy</a>.
+        <a href="/contact">Contact us</a>. Read our <a href="/privacy-policy">Privacy Policy</a>
+        and <a href="/accessibility">Accessibility statement</a>.
     </p>
 </div>
-<script src="/static/js/mobile-nav.js" defer></script>
+<script src="/static/js/mobile-nav.js?v=2026-12-28-a11y" defer></script>
 </body>
 </html>

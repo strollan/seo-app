@@ -52,7 +52,9 @@
 
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
+            var openBtn = document.querySelector('[data-nav-toggle][aria-expanded="true"]');
             closeAll();
+            if (openBtn) openBtn.focus();
         }
     });
 })();

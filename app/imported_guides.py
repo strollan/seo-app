@@ -43,7 +43,7 @@ MAX_TABLE_COLUMNS = 8
 RESERVED_ROOT_SLUGS = frozenset({
     "analyze", "compare", "contact", "create-account", "export-pdf",
     "forgot-password", "history", "lead-bot", "login", "logout",
-    "privacy-policy", "reports", "reset-password", "robots.txt", "settings",
+    "accessibility", "privacy-policy", "reports", "reset-password", "robots.txt", "settings",
     "signup", "sitemap.xml", "static",
 })
 
